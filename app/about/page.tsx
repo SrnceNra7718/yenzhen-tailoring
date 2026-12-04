@@ -38,7 +38,7 @@ export default function AboutPage() {
                 <div className="text-center">
                   <div className="mx-auto mb-5 flex h-48 w-48 items-center justify-center sm:h-56 sm:w-56 rounded-xl">
                     <img
-                      src="/favicon.png"
+                      src="/android-chrome-512x512.png"
                       alt="Yenzhen Tailoring Banner"
                       className="z-10 object-cover p-2"
                     />

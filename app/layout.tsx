@@ -19,6 +19,15 @@ const displayFont = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yenzhen-tailoring.vercel.app"),
+  icons: {
+    icon: [
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/favicon.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [
+      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   title: {
     default:
       "Yenzhen Tailoring | Custom Basketball Uniforms & Sublimation Philippines",
@@ -92,7 +101,6 @@ export default function RootLayout({
           href="https://fonts.gstatic.com"
           crossOrigin="anonymous"
         />
-        <link rel="icon" type="image/png" href="/favicon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta
           name="google-site-verification"
@@ -109,7 +117,12 @@ export default function RootLayout({
                   "@id": "https://yenzhen-tailoring.vercel.app/#organization",
                   name: "Yenzhen Tailoring",
                   url: "https://yenzhen-tailoring.vercel.app",
-                  logo: "https://yenzhen-tailoring.vercel.app/favicon.png",
+                  logo: {
+                    "@type": "ImageObject",
+                    url: "https://yenzhen-tailoring.vercel.app/android-chrome-512x512.png",
+                    width: 512,
+                    height: 512,
+                  },
                 },
                 {
                   "@type": "WebSite",
