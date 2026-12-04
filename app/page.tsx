@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback, useMemo } from "react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   ArrowRight,
   CheckCircle2,
@@ -22,10 +23,10 @@ import {
 import Link from "next/link";
 import { products, categories } from "@/data/products";
 import { galleryItems } from "@/data/gallery";
-import { testimonials } from "@/data/testimonials";
 import { faqs } from "@/data/faqs";
 import { services } from "@/data/services";
 import { stats } from "@/data/stats";
+import { testimonials } from "@/data/testimonials";
 import { ProductCard } from "@/components/sections/product-card";
 import { GalleryGrid } from "@/components/sections/gallery-grid";
 import { ProductModal } from "@/components/sections/product-modal";
@@ -270,9 +271,12 @@ export default function HomePage() {
                 <div className="absolute inset-0 bg-card-shine" />
                 <div className="absolute inset-0 bg-gradient-to-tr from-brand-500/5 via-transparent to-gold-500/5" />
 
-                <img
+                <Image
                   src="/images/banner.png"
-                  alt="Yenzhen Tailoring Banner"
+                  alt="Custom basketball sportswear banner from Yenzhen Tailoring"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 0px, 50vw"
                   className="relative w-full h-full object-cover"
                 />
               </div>
@@ -680,20 +684,12 @@ export default function HomePage() {
           />
           <div className="divider-gold mb-12 max-w-xs mx-auto" />
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link
-              href="mailto:hello@yenzhen.com?subject=Custom Sportswear Inquiry"
-              className="btn-primary group"
-            >
+            <Link href="/contact" className="btn-primary group">
               Request a Quote
               <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1 inline" />
             </Link>
-            <Link
-              href="https://m.me/yenzhentailoring"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary"
-            >
-              Message on Messenger
+            <Link href="/gallery" className="btn-secondary">
+              View Our Portfolio
             </Link>
           </div>
           <p className="mt-8 text-xs text-muted-foreground">

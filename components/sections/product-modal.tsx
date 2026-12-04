@@ -54,14 +54,16 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3">
-            <a href={`mailto:hello@yenzhen.com?subject=Inquiry about ${encodeURIComponent(product.name)}`} className="btn-primary flex-1">
+            <a href={`/contact?product=${encodeURIComponent(product.name)}`} className="btn-primary flex-1">
               <Mail className="mr-2 h-4 w-4 inline" />
-              Email Us
+              Request a Quote
             </a>
-            <a href="https://m.me/yenzhentailoring" target="_blank" rel="noopener noreferrer" className="btn-secondary flex-1">
+            {process.env.NEXT_PUBLIC_MESSENGER_URL && (
+            <a href={process.env.NEXT_PUBLIC_MESSENGER_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary flex-1">
               <MessageCircle className="mr-2 h-4 w-4 inline" />
               Messenger
             </a>
+            )}
           </div>
         </div>
       </motion.div>
