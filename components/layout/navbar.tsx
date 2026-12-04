@@ -43,10 +43,15 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-16">
-        <Link href="/" className="flex items-center space-x-2">
-          <span className="font-brush text-xl text-white">
-            YENZHEN
-          </span>
+        <Link href="/" className="flex items-center space-x-2" aria-label="Yenzhen Tailoring homepage">
+          <img
+            src="/favicon.png"
+            alt=""
+            width={38}
+            height={38}
+            className="h-9 w-9 object-contain"
+          />
+          <span className="font-brush text-xl text-white">YENZHEN</span>
         </Link>
 
         <div className="hidden md:flex md:items-center md:space-x-1">

@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { ConversionActions } from "@/components/conversion-actions";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,11 +20,12 @@ const displayFont = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL("https://yenzhen-tailoring.vercel.app"),
   title: {
-    default: "YENZHEN TAILORING | Premium Custom Sportswear",
+    default:
+      "Yenzhen Tailoring | Custom Basketball Uniforms & Sublimation Philippines",
     template: "%s | YENZHEN TAILORING",
   },
   description:
-    "YenZhen Tailoring creates premium custom sublimation sportswear — basketball jerseys, hoodies, uniforms, and more. Request a quote today.",
+    "Looking for custom basketball jerseys, volleyball uniforms, sublimation sportswear, and team packages in the Philippines? Request a quotation from Yenzhen Tailoring.",
   keywords: [
     "custom basketball jerseys",
     "sublimation sportswear",
@@ -44,7 +46,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://yenzhen-tailoring.vercel.app",
-    title: "YENZHEN TAILORING | Premium Custom Sportswear",
+    title:
+      "Yenzhen Tailoring | Custom Basketball Uniforms & Sublimation Philippines",
     description:
       "Premium custom sublimation sportswear – basketball jerseys, shorts, hoodies, and more. Quality you can feel, style you can see.",
     images: [
@@ -95,6 +98,32 @@ export default function RootLayout({
           name="google-site-verification"
           content="uPh6m1Ga-x4ihr9btRQjfsVvir3KUKTCA3u4MJstUco"
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "Organization",
+                  "@id": "https://yenzhen-tailoring.vercel.app/#organization",
+                  name: "Yenzhen Tailoring",
+                  url: "https://yenzhen-tailoring.vercel.app",
+                  logo: "https://yenzhen-tailoring.vercel.app/favicon.png",
+                },
+                {
+                  "@type": "WebSite",
+                  "@id": "https://yenzhen-tailoring.vercel.app/#website",
+                  url: "https://yenzhen-tailoring.vercel.app",
+                  name: "Yenzhen Tailoring",
+                  publisher: {
+                    "@id": "https://yenzhen-tailoring.vercel.app/#organization",
+                  },
+                },
+              ],
+            }),
+          }}
+        />
       </head>
       <body
         className={cn(
@@ -106,6 +135,7 @@ export default function RootLayout({
         <Navbar />
         <main className="min-h-screen">{children}</main>
         <Footer />
+        <ConversionActions />
       </body>
     </html>
   );
